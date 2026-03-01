@@ -1,1 +1,378 @@
-This is a placeholder.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brock Z. Bartley – Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1e3a6e;
+    --ink: #14181f;
+    --mid: #4a5568;
+    --dim: #8a93a6;
+    --rule: #d4dae6;
+    --page: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #dde2ea;
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--ink);
+    padding: 32px 16px;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+
+  .page {
+    width: 8.5in;
+    background: var(--page);
+    margin: 0 auto;
+    padding: 0.42in 0.55in 0.42in;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    position: relative;
+  }
+
+  /* top navy bar */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--navy);
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .header-left h1 {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    font-size: 28pt;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .header-left .tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.18em;
+    color: var(--navy);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .header-right {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+    color: var(--mid);
+    line-height: 1.8;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--navy);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 2px;
+    margin-bottom: 6px;
+  }
+
+  /* ── EXPERIENCE ENTRY ── */
+  .entry {
+    margin-bottom: 6px;
+  }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0;
+  }
+
+  .entry-title {
+    font-weight: 600;
+    font-size: 10.5pt;
+    color: var(--ink);
+  }
+
+  .entry-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 7pt;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 12px;
+  }
+
+  .entry-org {
+    font-size: 9pt;
+    color: var(--mid);
+    font-style: italic;
+    margin-bottom: 2px;
+    margin-top: 0;
+  }
+
+  .entry-org span {
+    font-style: normal;
+    color: var(--dim);
+    font-size: 8.5pt;
+  }
+
+  ul {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  ul li {
+    position: relative;
+    padding-left: 10px;
+    font-size: 9pt;
+    color: var(--ink);
+    margin-bottom: 1px;
+    line-height: 1.35;
+  }
+
+  ul li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--navy);
+    font-weight: 300;
+  }
+
+  /* ── SKILLS GRID ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 2px 12px;
+    font-size: 9pt;
+  }
+
+  .skill-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 7.5pt;
+    color: var(--navy);
+    letter-spacing: 0.06em;
+    padding-top: 1px;
+  }
+
+  .skill-val {
+    color: var(--mid);
+    padding-bottom: 2px;
+    line-height: 1.4;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  /* ── QUOTE ── */
+  .quote {
+    font-style: italic;
+    font-size: 8.5pt;
+    color: var(--dim);
+    border-left: 2px solid var(--navy);
+    padding-left: 8px;
+    margin-top: 10px;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  /* ── PRINT ── */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  @media print {
+    html { margin: 0; padding: 0; }
+    body { background: white; padding: 0; margin: 0; width: 100%; }
+    .page {
+      width: 100%;
+      min-height: 0;
+      padding: 0.42in 0.55in 0.42in;
+      box-shadow: none;
+      margin: 0;
+      border-radius: 0;
+      page-break-after: avoid;
+    }
+    .page::before { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <h1>Brock Z. Bartley</h1>
+      <div class="tagline">Engineer &nbsp;·&nbsp; Problem Solver</div>
+    </div>
+    <div class="header-right">
+      (865) 237-3325<br>
+      bbartley91@gmail.com<br>
+      Maryville, TN 37803
+    </div>
+  </header>
+
+  <!-- EXPERIENCE -->
+  <div class="section">
+    <div class="section-title">Experience</div>
+
+    <!-- ChiAha -->
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Engineering Intern</span>
+        <span class="entry-date">Jun. 2025 – Present</span>
+      </div>
+      <div class="entry-org">ChiAha &nbsp;<span>· Knoxville, TN</span></div>
+      <ul>
+        <li>Rewrote and restructured technical documentation for ReliaSim, a discrete-rate manufacturing simulation tool, bringing it in line with a substantially evolved product; authored the Quick Start Guide and new demo models.</li>
+        <li>Produced end-to-end instructional and promotional video content for ReliaSim and GreenfieldAnalysis.ai — including scripting, screen capture, animation, infographics, and voiceover — delivering professional-quality results at under $20 per video.</li>
+        <li>Performed feature testing, provided structured feedback, and identified usability issues across multiple product releases for both platforms.</li>
+      </ul>
+    </div>
+
+    <!-- Xanitos -->
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Hospital Housekeeper</span>
+        <span class="entry-date">Mar. 2025 – Jun. 2025</span>
+      </div>
+      <div class="entry-org">Xanitos, Inc. &nbsp;<span>· Knoxville, TN</span></div>
+      <ul>
+        <li>Maintained compliance with healthcare sanitation, hazardous material, and PPE protocols in a regulated clinical environment.</li>
+      </ul>
+    </div>
+
+    <!-- Lily Rose -->
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Apprentice Jeweler</span>
+        <span class="entry-date">Mar. 2024 – Mar. 2025</span>
+      </div>
+      <div class="entry-org">Lily Rose Fine Jewelry (formerly Enix Jewelers) &nbsp;<span>· Knoxville, TN</span></div>
+      <ul>
+        <li>Performed repairs, sizings, and light refabrication across a wide range of fine jewelry; served as the customer-facing representative for repair consultations, clearly communicating technical processes on heirloom and high-value pieces.</li>
+        <li>Applied hands-on fabrication techniques including CAD modeling, casting, stone setting, polishing, electroplating, and soldering — functioning as a versatile generalist for a small shop requiring broad capability.</li>
+      </ul>
+    </div>
+
+    <!-- Loomis -->
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Cash Vault Clerk</span>
+        <span class="entry-date">Mar. 2019 – Jul. 2022</span>
+      </div>
+      <div class="entry-org">Loomis &nbsp;<span>· Knoxville, TN</span></div>
+      <ul>
+        <li>Managed simultaneous objectives under time pressure while maintaining full traceability and security of financial liability.</li>
+        <li>Held Tennessee Armed Guard certification throughout tenure.</li>
+      </ul>
+    </div>
+
+    <!-- Walmart -->
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Electronics &amp; Remodel Associate</span>
+        <span class="entry-date">Mar. 2018 – Mar. 2019</span>
+      </div>
+      <div class="entry-org">Walmart &nbsp;<span>· Alcoa, TN</span></div>
+      <ul>
+        <li>Received corporate award for exceptional customer satisfaction; resolved technical issues across a broad range of consumer electronics.</li>
+      </ul>
+    </div>
+
+    <!-- NFS -->
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Process &amp; Quality Engineer</span>
+        <span class="entry-date">May. 2015 – Mar. 2017</span>
+      </div>
+      <div class="entry-org">Nuclear Fuel Services &nbsp;<span>· Erwin, TN</span></div>
+      <ul>
+        <li>Designed and built a Visual Basic automation system that performed real-time mixing and batching optimization against a cloned production database — saving over 100 engineering staff hours per month, eliminating processing errors entirely during deployment, and reducing batch rework by approximately 40% by identifying viable combinations missed by manual review.</li>
+        <li>Developed and maintained statistical process control systems including automated control charting, anomaly flagging, and deviation tabulation; regularly presented findings and out-of-range results directly to NRC representatives.</li>
+        <li>Conducted audits, system evaluations, and production oversight; investigated deviations, assigned root causes, and drove resolution of analytical non-conformances.</li>
+      </ul>
+    </div>
+
+    <!-- Undergraduate Research -->
+    <div class="entry">
+      <div class="entry-header">
+        <span class="entry-title">Undergraduate Researcher</span>
+        <span class="entry-date">May. 2012 – May. 2014</span>
+      </div>
+      <div class="entry-org">University of Tennessee – Knoxville &amp; Oak Ridge National Laboratory &nbsp;<span>· Knoxville / Oak Ridge, TN</span></div>
+      <ul>
+        <li>Synthesized metallic nanoparticles and thin films for biosensor applications at UTK; co-authored a peer-reviewed publication (PMID: 23417783) and presented research to the department.</li>
+        <li>Characterized thermoelectric composites and developed novel materials for integrated circuit applications at ORNL.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <div class="section-title">Education</div>
+    <div class="entry">
+      <div class="edu-row">
+        <span class="entry-title">B.S. Materials Science &amp; Engineering &mdash; <em style="font-weight:300;">Summa Cum Laude</em></span>
+        <span class="entry-date">Aug. 2010 – May. 2014</span>
+      </div>
+      <div class="entry-org">University of Tennessee – Knoxville</div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section">
+    <div class="section-title">Skills &amp; Capabilities</div>
+    <div class="skills-grid">
+      <span class="skill-cat">Engineering</span>
+      <span class="skill-val">Six Sigma (Yellow Belt), Lean, Continuous Improvement, Root-Cause Analysis, Statistical Process Control, Reliability &amp; Systems Analysis, Discrete Rate Simulation, Technical Documentation</span>
+
+      <span class="skill-cat">Software</span>
+      <span class="skill-val">Python, Visual Basic, MATLAB, Minitab, MS Office; working knowledge of Java, C++, C#; AutoCAD, SolidWorks, FreeCAD</span>
+
+      <span class="skill-cat">Fabrication</span>
+      <span class="skill-val">FDM &amp; resin 3D printing, electronics prototyping, embedded systems (Raspberry Pi), hardware modification, jewelry fabrication; spectroscopy, XRD, thermal &amp; electrical characterization</span>
+
+      <span class="skill-cat">Media &amp; Comm.</span>
+      <span class="skill-val">Technical writing, instructional video production, social media and YouTube management; independent STEM tutoring (math, physics, chemistry — HS through college level)</span>
+
+      <span class="skill-cat">Other</span>
+      <span class="skill-val">DOE "Q" / NRC "U" Clearance history; Six Sigma Yellow Belt; Lean trained; Tennessee Armed Guard certified; forklift and sanitation certified</span>
+    </div>
+  </div>
+
+
+
+</div>
+</body>
+</html>
